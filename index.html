@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Collapsible Sidebar UI Upgrade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+<header class="hero"><h1>COLLAPSIBLE SIDEBAR<br>UI UPGRADE</h1><p>HTML | CSS | JS</p></header>
+<div class="comparison">
+<section class="demo">
+<h2>BASIC SIDEBAR UI</h2>
+<aside class="sidebar basic-sidebar" id="basicSidebar" aria-label="Basic sidebar">
+  <div class="sidebar-header">
+    <div class="brand"><span class="brand-mark">P</span><b>ProPanel</b></div>
+    <button class="small-toggle" aria-label="Collapse basic sidebar" title="Collapse sidebar">◫</button>
+  </div>
+  <nav class="nav-list">
+    <button class="nav-link active" data-page="Dashboard"><span class="nav-icon">▦</span><span class="nav-label">Dashboard</span></button>
+    <button class="nav-link" data-page="Messages"><span class="nav-icon">▤</span><span class="nav-label">Messages</span><span class="nav-badge">3</span></button>
+    <button class="nav-link" data-page="Projects"><span class="nav-icon">▱</span><span class="nav-label">Projects</span></button>
+    <button class="nav-link" data-page="Calendar"><span class="nav-icon">▦</span><span class="nav-label">Calendar</span></button>
+    <button class="nav-link" data-page="Analytics"><span class="nav-icon">◫</span><span class="nav-label">Analytics</span></button>
+    <button class="nav-link" data-page="Team"><span class="nav-icon">♧</span><span class="nav-label">Team</span></button>
+    <button class="nav-link" data-page="Settings"><span class="nav-icon">⚙</span><span class="nav-label">Settings</span></button>
+  </nav>
+  <div class="profile">
+    <span class="avatar">AV</span>
+    <span class="profile-copy"><b>Alex Morgan</b><small>Administrator</small></span>
+  </div>
+</aside>
+</section>
+
+<section class="demo">
+<h2>PREMIUM SIDEBAR UI</h2>
+<aside class="sidebar premium-sidebar" id="premiumSidebar" aria-label="Premium sidebar">
+  <div class="sidebar-header">
+    <div class="brand"><span class="brand-mark">P</span><b>ProPanel</b></div>
+    <button class="toggle-btn" id="toggleSidebar" aria-label="Collapse premium sidebar" title="Collapse sidebar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M14 9l-3 3 3 3"/></svg>
+    </button>
+  </div>
+  <nav class="nav-list">
+    <div class="nav-group">
+      <button class="nav-link active dropdown-trigger" data-page="Dashboard" aria-expanded="true">
+        <span class="nav-icon">▦</span><span class="nav-label">Dashboard</span><span class="chevron">⌄</span>
+      </button>
+      <div class="submenu">
+        <button data-page="Overview">Overview</button>
+        <button data-page="Performance">Performance</button>
+        <button data-page="Reports">Reports</button>
+      </div>
+    </div>
+    <button class="nav-link" data-page="Messages"><span class="nav-icon">▤</span><span class="nav-label">Messages</span><span class="nav-badge">3</span></button>
+    <button class="nav-link" data-page="Projects"><span class="nav-icon">▱</span><span class="nav-label">Projects</span></button>
+    <button class="nav-link" data-page="Calendar"><span class="nav-icon">▦</span><span class="nav-label">Calendar</span></button>
+    <button class="nav-link" data-page="Analytics"><span class="nav-icon">◫</span><span class="nav-label">Analytics</span></button>
+    <button class="nav-link" data-page="Team"><span class="nav-icon">♧</span><span class="nav-label">Team</span></button>
+    <button class="nav-link" data-page="Settings"><span class="nav-icon">⚙</span><span class="nav-label">Settings</span></button>
+  </nav>
+  <div class="profile">
+    <span class="avatar">AV</span>
+    <span class="profile-copy"><b>Alex Morgan</b><small>Pro Member</small></span>
+    <button class="profile-more" aria-label="Profile options">···</button>
+  </div>
+</aside>
+</section>
+</div>
+<div class="selection-status" id="selectionStatus" aria-live="polite">Current page: Dashboard</div>
+<section class="code-grid" aria-label="Readable source fragments from video">
+<div class="code-window"><div class="window-head"><i></i><i></i><i></i><b>HTML</b></div><pre><code>&lt;aside class="sidebar premium-sidebar"&gt;
+  &lt;div class="sidebar-header"&gt;
+    &lt;a href="#" class="brand"&gt;...&lt;/a&gt;
+    &lt;button class="toggle-btn"&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;nav class="sidebar-nav"&gt;
+    &lt;div class="nav-group open"&gt;
+      &lt;button class="nav-item active dropdown-trigger"
+        onclick="toggleDropdown(this)"&gt;
+        Dashboard
+      &lt;/button&gt;
+      &lt;div class="submenu"&gt;
+        &lt;a&gt;Overview&lt;/a&gt;
+        &lt;a&gt;Performance&lt;/a&gt;
+        &lt;a&gt;Reports&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;a href="#" class="nav-item"&gt;Messages&lt;/a&gt;
+  &lt;/nav&gt;
+  &lt;div class="sidebar-footer"&gt;...&lt;/div&gt;
+&lt;/aside&gt;</code></pre></div>
+<div class="code-window"><div class="window-head"><i></i><i></i><i></i><b>CSS</b></div><pre><code><em>.premium-card</em> {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  border-radius: 62px;
+  background: var(--purple);
+  box-shadow: -10px 14px 18px -11px #24203412;
+}
+
+<em>.corner-shape</em> { background-color: var(--page); }
+
+<em>.corner-shape::before</em> {
+  border-top-right-radius: 62px;
+  background-color: var(--purple);
+}
+
+<em>.floating-btn</em> {
+  /* rounded floating control */
+}</code></pre></div>
+</section>
+<footer>FOLLOW FOR MORE UI INSPIRATION</footer>
+</main>
+<script src="js/app.js"></script>
+</body></html>
